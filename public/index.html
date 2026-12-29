@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidama Education Bureau — Attendance &amp; Payroll</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell" id="app-shell">
+    <!-- Minimal Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-copy">
+          <div class="brand-name" data-i18n="bureauName">Sidama Education Bureau</div>
+          <div class="brand-sub" data-i18n="systemSub">Attendance &amp; Payroll</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="main-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview" id="nav-overview">
+          <span class="nav-icon" data-icon="layout"></span>
+          <span class="nav-label" data-i18n="navOverview">Overview</span>
+        </button>
+        <button class="nav-item" data-view="attendance" id="nav-attendance">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label" data-i18n="navAttendance">Attendance</span>
+          <span class="nav-count" id="nav-exception-badge"></span>
+        </button>
+        <button class="nav-item" data-view="terminal" id="nav-terminal">
+          <span class="nav-icon" data-icon="fingerprint"></span>
+          <span class="nav-label" data-i18n="navTerminal">Terminal</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-view="payroll" id="nav-payroll">
+          <span class="nav-icon" data-icon="receipt"></span>
+          <span class="nav-label" data-i18n="navPayroll">Payroll</span>
+        </button>
+        <button class="nav-item" data-view="employees" id="nav-employees">
+          <span class="nav-icon" data-icon="users"></span>
+          <span class="nav-label" data-i18n="navEmployees">Employees</span>
+        </button>
+        <button class="nav-item" data-view="settings" id="nav-settings">
+          <span class="nav-icon" data-icon="sliders"></span>
+          <span class="nav-label" data-i18n="navSettings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <select id="role-select" class="quiet-select" aria-label="Active role">
+          <option value="HR Officer|Ato Bekele Tadesse">HR Officer · Bekele T.</option>
+          <option value="Bureau Head|Dr. Alemayehu Lema">Bureau Head · Alemayehu L.</option>
+          <option value="Dept Head|W/ro Tigist Kebede">Dept Head · Finance</option>
+          <option value="Finance Officer|Ato Solomon Regassa">Finance · Solomon R.</option>
+        </select>
+        <div class="sidebar-bottom-row">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn active" data-lang="en">EN</button>
+            <span class="lang-sep">/</span>
+            <button class="lang-btn" data-lang="am">አማ</button>
+          </div>
+          <div class="sidebar-controls-right">
+            <span class="device-status" id="topbar-terminals-label" title="Connected terminals">2 online</span>
+            <button type="button" class="theme-btn" id="theme-toggle-btn" title="Switch light / dark mode" aria-label="Switch theme"></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Canvas -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <span data-icon="menu"></span>
+          </button>
+          <h1 class="page-title" id="page-title">Overview</h1>
+          <span class="page-date" id="page-date-dual"></span>
+        </div>
+        <div class="topbar-actions" id="topbar-actions">
+          <button class="btn btn-primary btn-sm" id="quick-scan-btn" data-i18n="simulateScan">Record scan</button>
+        </div>
+      </header>
+
+      <!-- Print-only Official Government Header -->
+      <div class="print-header" id="print-header">
+        <div class="print-brand">
+          <div class="print-mark">SEB</div>
+          <div>
+            <div class="print-org">Sidama National Regional State — Education Bureau</div>
+            <div class="print-org-am">የሲዳማ ብሔራዊ ክልላዊ መንግሥት ትምህርት ቢሮ</div>
+            <div class="print-doc-title">Monthly Biometric Attendance &amp; Payroll Deduction Summary</div>
+          </div>
+        </div>
+        <div class="print-meta" id="print-meta"></div>
+      </div>
+
+      <main class="content" id="view-container">
+        <div class="loading">Loading…</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="detail-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker" id="drawer-eyebrow">Employee</div>
+        <h2 class="drawer-title" id="drawer-title">—</h2>
+      </div>
+      <button class="icon-btn" id="drawer-close-btn" aria-label="Close">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Minimal Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Confirm</h3>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Close">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toast-container" aria-live="polite"></div>
+
+  <script src="/icons.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
