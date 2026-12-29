@@ -1,0 +1,17 @@
+# Runtime SQLite database files (auto-created and seeded on startup)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/
+
+# Dependencies & logs
+node_modules/
+*.log
+npm-debug.log*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
