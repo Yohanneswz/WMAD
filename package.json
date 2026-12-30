@@ -1,0 +1,15 @@
+{
+  "name": "sidama-education-bureau-attendance-payroll",
+  "version": "1.0.0",
+  "description": "Offline-ready biometric fingerprint attendance and payroll integration system for Sidama Education Bureau (zero external dependencies, Node.js + SQLite).",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check db.js && node --check server.js && node --check public/icons.js && node --check public/i18n.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "UNLICENSED"
+}
